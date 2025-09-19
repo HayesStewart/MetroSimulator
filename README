@@ -1,0 +1,122 @@
+/**********************************************************
+* Project 1: Metro Simulator
+* CS 15
+* README
+*
+*********************************************************/
+
+Compile/run:
+     - Compile using
+            make MetroSim
+     - run executable with
+            ./MetroSim stationsFile passFile [commands]
+
+
+     Program Purpose:
+
+This program simulates the movement of a train and passengers on the green line. 
+The user can insert commands either through the terminal or a premade command 
+file to control the movement of the train along the train line as well as the 
+passengers who wait, board, and are delivered by the train. 
+
+     Acknowledgements: 
+
+I had asistance from multiple TA's during office hours, their names I am 
+unsure of.
+
+     Files: 
+
+main.cpp:
+     The main file creates an instance of the MetroSim Class and runs the 
+     program by calling runNexecute. 
+
+MetroSim.cpp:
+     Implementation of MetroSim class.  Main functionality of running the Metro 
+     Simulation, allows user to move train incrementally allong the list of 
+     stations, and add passengers who wait at the stations.Creates and 
+     initializes functins and data for the MetroSim Class. Uses 
+ * funtion runNexectute to control the program order and flow, organizing each 
+ * step in the program, initializing vectors StationList and Onboard as well as 
+ * other data. The Prompter function repetedly reads in either file or user 
+ * prompted commands which trigger additional actions such as addPerson, 
+ * MoveTrain, and Printer.
+
+MetroSim.h:
+
+* Defines functins and data for the MetroSim Class. The only public function 
+ * is the runNexecute, this allows the user to only begin the simulation, 
+ * providing them only the ability to imput commands. 
+ * The only struct used is the Station struct inorder to effectivly organize 
+ * data in the stationList.
+
+stations.txt:
+     an example file containing a list of stations.
+
+test_commands.txt:
+     sample list of commands that you could give to the simulator
+
+the_metroSim:
+     reference implementation for students to see how the program runs
+
+
+     Data Structures:
+
+The data structures used in this program were vectors and queues. The main 
+structure within the code was the StationList vector, made up of many diffrent
+ struct Stations. Similarly there was a passengerQueue vector called onboard 
+ which controlled the mobemetn of passengers on and off the train. The use of 
+ vectors was perfect for this assignment, as the indexes provided easy access 
+ to individial elements, dynamic allocation allowed for easy size increases and 
+ adding elements, and the linear structure fit a train station line perfectly. 
+The passengerQueues used in both the OnBoard Vector and the Stations struct was
+idea for holding waiting stagnent passengers, there was no need to access 
+passengers at any place other than the front of the line, which queue is 
+charicterized by. Additionally queues are very strait forward and really limit 
+the users access, making the code safer. 
+
+Vectors are great in any situation in which you want the ability to access every  
+element directly rather than through a long list of pointers. Books in a 
+book shelf, special charicters in a keyboard just as examples. The complexity of 
+vectors for accessing, inserting, or deleting elements is o(1). The only 
+downside would be if there needed to be elemetns added to the middle of the 
+vector which was not the case in this assignemnt.
+
+Queues are good for things inwhich you jsut access the top and want to be 
+linded to the rest. Deck of cards, or lines of peope are good examples. The 
+complexity of adding and removing data was all o(1).
+
+
+
+     Testing:
+
+Here describe the following: process of testing (unit tests), mention
+of bugs you encountered while testing, mention of testing on inputs of
+different sizes and edge cases, good description of base cases you
+considered while testing. Demonstrate a methodical approach to
+testing.  This section of your REAMDE should be very thorough for
+assignments.
+
+I mainly encountered file reader bugs, issues with file types, esspecially 
+conserning my open_or_die function. The solution was just a matter of using 
+inheritance and abstraction, creating instances of ifstreams and ofstreams 
+which had the potential to represent diffrent files for increased flexability. 
+I also utiliezed commenting to COUT when testing once or twice. The main 
+testing tool I used was Diffs, which were incredibly helpful in honing my 
+output. That, in addition to just running the simulation in terminal and trying 
+a range of diffrent mechanics were my most valuble testing strategies. 
+
+Additionally I used unit tests to test my passengerQueue files which were 
+helpful in identifying holes in my programing. 
+
+Note: This assignment comes partially implemented, but student must also
+create the driver and add class functionality.
+
+Part that you found most difficult: 
+
+I found the syntax and errors related to 
+files to be the most difficult. The structure of the program was not to hard to 
+wrap my head around, but the actual execution and writing step was very 
+difficult. 
+
+
+Time Spent:   12 hours 
